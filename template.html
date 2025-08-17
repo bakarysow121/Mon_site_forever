@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><?php echo SITE_NAME; ?></title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1><?php echo SITE_NAME; ?></h1>
+    <p><?php echo SITE_DESCRIPTION; ?></p>
+  </header>
+
+  <main>
+    <div id="messageContainer">
+        <?php 
+          // On affiche le message (qu'il soit une erreur ou un succès)
+          if (!empty($message)) {
+              echo $message; 
+          }
+        ?>
+    </div>
+
+    <?php 
+    // On affiche le formulaire SEULEMENT si la soumission n'a pas été un succès
+    if (!$form_submitted_successfully): 
+    ?>
+    
+      <form id="demandeForm" method="POST" action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>">
+        <h2>Formulaire de demande</h2>
+
+        <label for="nom">Nom :</label>
+        <input type="text" id="nom" name="nom" required>
+
+        <label for="prenom">Prénom :</label>
+        <input type="text" id="prenom" name="prenom" required>
+
+        <label for="dateNaissance">Date de naissance :</label>
+        <input type="date" id="dateNaissance" name="dateNaissance" required>
+
+        <label for="lieuNaissance">Lieu de naissance :</label>
+        <input type="text" id="lieuNaissance" name="lieuNaissance" required>
+
+        <label for="typeDemande">Type de demande :</label>
+        <select id="typeDemande" name="typeDemande" required>
+          <option value="naissance">Acte de naissance</option>
+          <option value="mariage">Acte de mariage</option>
+          <option value="deces">Acte de décès</option>
+        </select>
+
+        <label for="mairie">Mairie concernée :</label>
+        <input type="text" id="mairie" name="mairie" required>
+
+        <label for="telephone">Téléphone :</label>
+        <input type="tel" id="telephone" name="telephone" required>
+
+        <label for="email">Email (facultatif) :</label>
+        <input type="email" id="email" name="email">
+
+        <button type="submit">Soumettre la demande</button>
+      </form>
+    
+    <?php endif; ?>
+
+  </main>
+
+  <footer>
+    <p>© <?php echo date("Y"); ?> République de Côte d'Ivoire - Service État Civil</p>
+  </footer>
+
+</body>
+</html>
